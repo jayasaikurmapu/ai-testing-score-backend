@@ -1,0 +1,28 @@
+CREATE TABLE test_results (
+    id SERIAL PRIMARY KEY,
+    run_id VARCHAR(50),
+    question TEXT,
+    expected TEXT,
+    output TEXT,
+    relevancy_score FLOAT,
+    relevancy_pass BOOLEAN,
+    hallucination_score FLOAT,
+    hallucination_pass BOOLEAN,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+INSERT INTO test_results (run_id, question, expected, output, relevancy_score, relevancy_pass, hallucination_score, hallucination_pass, created_at) 
+VALUES ('run_001', 'What is the capital of France?', 'Paris', 'Paris is the capital of France', 0.95, true, 0.05, true, NOW());
+
+INSERT INTO test_results (run_id, question, expected, output, relevancy_score, relevancy_pass, hallucination_score, hallucination_pass, created_at) 
+VALUES ('run_001', 'What is 2 + 2?', '4', 'The answer is 4', 0.92, true, 0.08, true, NOW());
+
+INSERT INTO test_results (run_id, question, expected, output, relevancy_score, relevancy_pass, hallucination_score, hallucination_pass, created_at) 
+VALUES ('run_002', 'Explain machine learning', 'ML is a subset of AI', 'Machine learning is a field of artificial intelligence that enables systems to learn and improve from experience', 0.88, true, 0.12, false, NOW());
+
+INSERT INTO test_results (run_id, question, expected, output, relevancy_score, relevancy_pass, hallucination_score, hallucination_pass, created_at) 
+VALUES ('run_002', 'What is Python?', 'A programming language', 'Python is a high-level, interpreted programming language known for its simplicity', 0.96, true, 0.04, true, NOW());
+
+INSERT INTO test_results (run_id, question, expected, output, relevancy_score, relevancy_pass, hallucination_score, hallucination_pass, created_at) 
+VALUES ('run_003', 'Describe REST API', 'An architectural style for web services', 'REST (Representational State Transfer) is an architectural style for designing networked applications', 0.91, true, 0.09, true, NOW());

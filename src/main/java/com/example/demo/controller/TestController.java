@@ -29,4 +29,10 @@ public class TestController {
     public List<TestResult> getResults(@PathVariable String runId) {
         return service.getResults(runId);
     }
+
+    @GetMapping("/all")
+    public List<TestResult> getAllResults() {
+        return service.getAllResults();
+    }
+
 }

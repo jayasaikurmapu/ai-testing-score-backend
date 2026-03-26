@@ -1,19 +1,19 @@
 package com.example.demo.service;
 
-import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Autowired;
-
-import java.net.URL;
-import java.net.HttpURLConnection;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.util.stream.Collectors;
-import java.util.List;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import com.example.demo.entity.TestResult;
 import com.example.demo.reporsitory.TestResultRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
 public class EvaluationService {
@@ -47,5 +47,9 @@ public class EvaluationService {
 
     public List<TestResult> getResults(String runId) {
         return repo.findByRunId(runId);
+    }
+
+    public List<TestResult> getAllResults() {
+        return repo.findAll();
     }
 }
